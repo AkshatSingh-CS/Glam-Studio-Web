@@ -6,6 +6,10 @@ Single-page React and TypeScript portfolio built with Vite, Tailwind CSS, Lucide
 
 Use Node 24. Run `npm ci`, then `npm run dev`. Run `npm run build` to type-check and generate dist. Use `npm run preview` to check the production build.
 
+## Portfolio checks
+
+Run `npm run test:portfolio` with Node 24 before publishing changes to gallery data or assets. This dependency-free test checks photo IDs, populated categories, the hero positions, alt text, both responsive image filenames, and the favicon, preview image and résumé. It checks file presence and nonzero size, not the image dimensions, PDF contents or rendered UI. Run the production build and manual mobile/desktop checks as well.
+
 ## Hosting
 
 Connect the repository root to Vercel as a Vite project with main as the production branch. The production domain comes from VERCEL_PROJECT_PRODUCTION_URL. Override SITE_URL with the full public HTTPS address including any base path when changing domains. Rebuild after a change so the canonical link, social image, robots and sitemap agree.

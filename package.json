@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:portfolio": "node --test tests/portfolio-data.test.mjs"
   },
   "keywords": [],
   "author": "",
