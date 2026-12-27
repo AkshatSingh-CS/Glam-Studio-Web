@@ -12,6 +12,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { work, categories, services } from "./work";
+import { phonePattern } from "./enquiry";
 import "./style.css";
 const base = import.meta.env.BASE_URL,
   wa = "https://wa.me/919235025787",
@@ -222,8 +223,8 @@ function Enquiry() {
             type="tel"
             name="Phone"
             autoComplete="tel"
-            pattern="(?:[+ ]?[0-9] ?){7,15}"
-            title="Enter 7 to 15 digits, with optional spaces and country code"
+            pattern={phonePattern}
+            title="Enter 7 to 15 digits, optionally starting with + and with spaces between digits"
           />
         </label>
         <label>
