@@ -12,6 +12,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { work, categories, services } from "./work";
+import { kolkataDate } from "./event-date";
 import "./style.css";
 const base = import.meta.env.BASE_URL,
   wa = "https://wa.me/919235025787",
@@ -163,11 +164,12 @@ function Gallery() {
 }
 function Enquiry() {
   const [link, save] = useState("");
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Kolkata",
-  }).format(new Date());
+  const dateField = useRef<HTMLInputElement>(null);
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const date = dateField.current!;
+    date.min = kolkataDate();
+    if (!date.reportValidity()) return;
     const values = new FormData(e.currentTarget);
     const message = [
       "Hi Sushmita, could you check your availability?",
@@ -249,7 +251,16 @@ function Enquiry() {
         </label>
         <label>
           Event date
-          <input required type="date" min={today} name="Date" />
+          <input
+            ref={dateField}
+            required
+            type="date"
+            min={kolkataDate()}
+            name="Date"
+            onFocus={(e) => {
+              e.currentTarget.min = kolkataDate();
+            }}
+          />
         </label>
         <label className="full">
           Event location
