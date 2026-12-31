@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
@@ -283,16 +283,17 @@ function App() {
     [slide, setSlide] = useState(0);
   const slides = [work[0], work[3], work[6]],
     [id, , alt] = slides[slide];
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") toggle(false);
-    };
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
-  }, []);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <header>
+      <header
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            toggle(false);
+            menuButton.current?.focus();
+          }
+        }}
+      >
         <a href="#home" className="logo" onClick={() => toggle(false)}>
           GLAM STUDIO<em>by Sushmita</em>
         </a>
@@ -312,6 +313,7 @@ function App() {
         </a>
         <button
           className="hamb"
+          ref={menuButton}
           aria-label="Toggle navigation"
           aria-controls="links"
           aria-expanded={open}
