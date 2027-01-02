@@ -68,7 +68,7 @@ function Gallery() {
     [index, show] = useState(0),
     [expanded, expand] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
-    start = useRef(0);
+    swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
   const list = work.filter((x) => !filter || x[1] === filter);
   const move = (n: number) => show((i) => (i + n + list.length) % list.length);
   const current = list[index] || list[0];
@@ -132,10 +132,29 @@ function Gallery() {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
         }}
-        onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+        onTouchStart={(e) => {
+          const touch = e.touches.length === 1 ? e.touches[0] : undefined;
+          swipeStart.current = touch
+            ? { id: touch.identifier, x: touch.clientX, y: touch.clientY }
+            : null;
+        }}
+        onTouchCancel={() => {
+          swipeStart.current = null;
+        }}
         onTouchEnd={(e) => {
-          const d = start.current - e.changedTouches[0].clientX;
-          if (Math.abs(d) > 45) move(Math.sign(d));
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          if (!start || e.touches.length) return;
+
+          const touch = Array.from(e.changedTouches).find(
+            (touch) => touch.identifier === start.id,
+          );
+          if (!touch) return;
+
+          const dx = start.x - touch.clientX;
+          const dy = start.y - touch.clientY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy))
+            move(Math.sign(dx));
         }}
       >
         <button
